@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="dv" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ވިޝަން އޮންލައިން</title>
+  <style>
+    @font-face {
+      font-family: 'MV Faseyha';
+      src: local('MV Faseyha');
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'MV Faseyha', 'Faruma', 'A_Waheed', sans-serif;
+      direction: rtl;
+      background-color: #f5f5f5;
+      color: #111;
+      font-size: 21px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ======== TOP BAR ======== */
+    .top-bar {
+      background-color: #c0392b;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 20px;
+      font-size: 17px;
+    }
+
+    .top-bar .date {
+      opacity: 0.9;
+    }
+
+    .top-bar .social a {
+      color: #fff;
+      margin-left: 12px;
+      font-size: 0;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s;
+    }
+
+    .top-bar .social a svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .top-bar .social a:hover { opacity: 0.75; }
+
+    /* ======== HEADER ======== */
+    header {
+      background: #fff;
+      border-bottom: 4px solid #c0392b;
+      padding: 14px 20px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      width: 86px;
+      height: 86px;
+      border-radius: 24px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(192, 57, 43, 0.2);
+      border: 3px solid #fff;
+      background: #c0392b;
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .logo-text .logo-main {
+      font-size: 54px;
+      font-weight: bold;
+      color: #c0392b;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .logo-text .logo-sub {
+      font-size: 18px;
+      color: #555;
+      letter-spacing: 1px;
+    }
+
+    .header-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-search input {
+      border: 2px solid #c0392b;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 18px;
+      outline: none;
+      width: 240px;
+    }
+
+    .header-search button {
+      background: #c0392b;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    /* ======== NAVBAR ======== */
+    nav {
+      background: #c0392b;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links li a {
+      display: block;
+      padding: 16px 22px;
+      color: #fff;
+      font-size: 21px;
+      font-weight: bold;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      background: rgba(0,0,0,0.2);
+    }
+
+    /* ======== BREAKING NEWS TICKER ======== */
+    .breaking-bar {
+      background: #111;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      height: 36px;
+    }
+
+    .breaking-label {
+      background: #c0392b;
+      padding: 0 16px;
+      font-size: 17px;
+      font-weight: bold;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ticker-wrap {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .ticker {
+      display: flex;
+      animation: ticker-scroll 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    .ticker span {
+      font-size: 17px;
+      padding: 0 40px;
+      line-height: 36px;
+    }
+
+    .ticker span::after {
+      content: ' | ';
+      color: #c0392b;
+    }
+
+    @keyframes ticker-scroll {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* ======== MAIN LAYOUT ======== */
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .page-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 24px;
+      padding: 24px 0;
+    }
+
+    /* ======== SECTION LABELS ======== */
+    .section-title {
+      font-size: 29px;
+      font-weight: bold;
+      color: #fff;
+      background: #c0392b;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: rgba(255,255,255,0.3);
+      margin-right: 10px;
+    }
+
+    /* ======== HERO / FEATURED NEWS ======== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-main {
+      grid-row: 1 / 3;
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .hero-main img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .hero-main:hover img { transform: scale(1.03); }
+
+    .hero-main .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.82));
+      padding: 20px 16px 16px;
+      color: #fff;
+    }
+
+    .hero-main .overlay .cat {
+      font-size: 16px;
+      background: #c0392b;
+      padding: 2px 8px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .hero-main .overlay h2 {
+      font-size: 32px;
+      line-height: 1.5;
+    }
+
+    .hero-side {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    .hero-side img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .hero-side:hover img { transform: scale(1.03); }
+
+    .hero-side .overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      padding: 14px 10px 10px;
+      color: #fff;
+    }
+
+    .hero-side .overlay .cat {
+      font-size: 15px;
+      background: #c0392b;
+      padding: 1px 6px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .hero-side .overlay h3 {
+      font-size: 20px;
+      line-height: 1.5;
+    }
+
+    /* ======== NEWS CARD GRID ======== */
+    .news-section {
+      margin-bottom: 32px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .news-card {
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    }
+
+    .news-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .news-card .card-body {
+      padding: 12px;
+    }
+
+    .news-card .card-cat {
+      font-size: 16px;
+      color: #c0392b;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .news-card .card-title {
+      font-size: 22px;
+      line-height: 1.6;
+      color: #111;
+      font-weight: bold;
+    }
+
+    .news-card .card-time {
+      font-size: 16px;
+      color: #888;
+      margin-top: 8px;
+    }
+
+    /* ======== REPORT SECTION ======== */
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .report-item {
+      display: flex;
+      gap: 12px;
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      transition: transform 0.2s;
+    }
+
+    .report-item:hover { transform: translateY(-2px); }
+
+    .report-item img {
+      width: 130px;
+      height: 90px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .report-item .ri-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .report-item .ri-cat {
+      font-size: 15px;
+      color: #c0392b;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .report-item .ri-title {
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1.6;
+      color: #111;
+    }
+
+    .report-item .ri-time {
+      font-size: 16px;
+      color: #888;
+      margin-top: 6px;
+    }
+
+    /* ======== BUSINESS SECTION ======== */
+    .business-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .biz-card {
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .biz-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    }
+
+    .biz-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .biz-card .bc-body {
+      padding: 10px 12px;
+    }
+
+    .biz-card .bc-cat {
+      font-size: 16px;
+      color: #c0392b;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .biz-card .bc-title {
+      font-size: 21px;
+      font-weight: bold;
+      line-height: 1.6;
+      color: #111;
+    }
+
+    .biz-card .bc-time {
+      font-size: 16px;
+      color: #888;
+      margin-top: 6px;
+    }
+
+    /* ======== HOT NEWS SIDEBAR ======== */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .hot-news-box {
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+
+    .hot-news-header {
+      background: #c0392b;
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 23px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hot-news-header .dot {
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .hot-news-list {
+      list-style: none;
+    }
+
+    .hot-news-list li {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .hot-news-list li:last-child { border-bottom: none; }
+
+    .hot-news-item {
+      display: flex;
+      gap: 10px;
+      padding: 10px 12px;
+      align-items: flex-start;
+      transition: background 0.2s;
+    }
+
+    .hot-news-item:hover { background: #fef0f0; }
+
+    .hot-news-item img {
+      width: 72px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .hot-news-item .hn-body {
+      flex: 1;
+    }
+
+    .hot-news-item .hn-title {
+      font-size: 18px;
+      font-weight: bold;
+      line-height: 1.6;
+      color: #111;
+    }
+
+    .hot-news-item .hn-time {
+      font-size: 15px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    /* ======== SIDEBAR AD / POLL ======== */
+    .sidebar-widget {
+      background: #fff;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+
+    .sidebar-widget-title {
+      background: #111;
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .sidebar-widget-body {
+      padding: 14px;
+    }
+
+    .ad-slot {
+      display: block;
+      border: 2px dashed #c0392b;
+      border-radius: 6px;
+      background: #fef6f6;
+      padding: 18px 12px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .ad-slot:hover {
+      background: #fdecec;
+    }
+
+    .ad-slot .ad-tag {
+      display: inline-block;
+      background: #c0392b;
+      color: #fff;
+      font-size: 14px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .ad-slot .ad-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #111;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .ad-slot .ad-text {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    .poll-option {
+      margin-bottom: 10px;
+    }
+
+    .poll-option label {
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .poll-bar-wrap {
+      height: 6px;
+      background: #eee;
+      border-radius: 3px;
+      margin-top: 4px;
+    }
+
+    .poll-bar {
+      height: 100%;
+      background: #c0392b;
+      border-radius: 3px;
+    }
+
+    /* ======== FOOTER ======== */
+    footer {
+      background: #111;
+      color: #ccc;
+      padding: 40px 0 0;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 32px;
+    }
+
+    .footer-logo {
+      font-size: 38px;
+      font-weight: bold;
+      color: #c0392b;
+      margin-bottom: 8px;
+    }
+
+    .footer-about {
+      font-size: 18px;
+      line-height: 1.8;
+      color: #aaa;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: 21px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      border-bottom: 2px solid #c0392b;
+      padding-bottom: 6px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-col ul li a {
+      color: #aaa;
+      font-size: 17px;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: #c0392b; }
+
+    .footer-bottom {
+      border-top: 1px solid #333;
+      padding: 16px 0;
+      text-align: center;
+      font-size: 16px;
+      color: #666;
+    }
+
+    /* ======== RESPONSIVE ======== */
+    @media (max-width: 1024px) {
+      .news-grid,
+      .business-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        order: -1;
+      }
+
+      .hot-news-box {
+        margin-bottom: 16px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+
+      .hero-main {
+        grid-row: auto;
+      }
+
+      .hero-main img {
+        height: 240px;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #a93226;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li a {
+        padding: 13px 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .news-grid,
+      .business-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-badge {
+        width: 66px;
+        height: 66px;
+        border-radius: 18px;
+      }
+
+      .logo-text .logo-main { font-size: 40px; }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .report-item img {
+        width: 100px;
+        height: 76px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <span class="date">ބުދަ، 19 މާރިޗު 2026</span>
+    <div class="social">
+      <a href="#" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z" />
+        </svg>
+      </a>
+      <a href="#" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18.9 2H22l-6.77 7.74L23 22h-6.2l-4.85-6.34L6.4 22H3.3l7.24-8.27L1 2h6.35l4.38 5.78L18.9 2zm-1.08 18h1.72L6.41 3.9H4.56L17.82 20z" />
+        </svg>
+      </a>
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 1.8A3.7 3.7 0 0 0 3.8 7.5v9a3.7 3.7 0 0 0 3.7 3.7h9a3.7 3.7 0 0 0 3.7-3.7v-9a3.7 3.7 0 0 0-3.7-3.7h-9zm9.8 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-badge">
+        <img
+          src="Vision Online.png"
+          alt="Vision Online logo"
+        />
+      </div>
+      <div class="logo-text">
+        <span class="logo-main">ވިޝަން އޮންލައިން</span>
+        <span class="logo-sub">VISION ONLINE</span>
+      </div>
+    </div>
+    <div class="header-search">
+      <input type="search" placeholder="ހޯދާ..." aria-label="ހޯދާ" />
+      <button type="button">&#128269;</button>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav aria-label="Main navigation">
+    <div class="nav-inner container">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="news.html">ހަބަރު</a></li>
+        <li><a href="report.html">ރިޕޯޓު</a></li>
+        <li><a href="business.html">ވިޔަފާރި</a></li>
+        <li><a href="sports.html">ކުޅިވަރު</a></li>
+        <li><a href="entertainment.html">މުނިފޫހިފިލުވުން</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- BREAKING NEWS TICKER -->
+  <div class="breaking-bar">
+    <span class="breaking-label">ފަހުގެ ޚަބަރު</span>
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span>ރައީސް ރެލީ ތިލަދުންމައްޗަށް ވަޑައިގެންފި</span>
+        <span>ދިވެހި ރުފިޔާ ވަރުގަދަ — ބޭންކް ރިޕޯޓް</span>
+        <span>ޤައުމީ ޓީމް ޓްރެއިނިންގ ކޭމްޕު ފަށައިފި</span>
+        <span>ތ. ތިމަރަފުށިން ތެޔޮ ބްލޮކެއް ހޯދިފައިވާ ކަމަށް ބެލެވޭ</span>
+        <span>ވިލިނގިލީ ސަރަހައްދުގައި ނިއު ޕްލޭ ގްރައުންޑް ހުޅުވައިފި</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <div class="page-layout">
+
+      <!-- LEFT MAIN CONTENT -->
+      <main>
+
+        <!-- HERO SECTION -->
+        <div class="hero-grid">
+          <div class="hero-main">
+            <img src="https://picsum.photos/seed/vis1/800/400" alt="ހަބަރު ތަސްވީރު" />
+            <div class="overlay">
+              <span class="cat">ހަބަރު</span>
+              <h2>ރައީސްގެ ތ. ތިމަރަފުށި ދަތުރުފުޅުގައި ގިނަ ތަރައްޤީ ޕްރޮޖެކްޓްތަކެއް ހިރި ނިންމަވައިފި</h2>
+            </div>
+          </div>
+          <div class="hero-side">
+            <img src="https://picsum.photos/seed/vis2/400/200" alt="ހަބަރު ތަސްވީރު" />
+            <div class="overlay">
+              <span class="cat">ސިޔާސީ</span>
+              <h3>ރައްޔިތުންގެ މަޖިލީހުގެ ޖަލްސާ ތިންވަނަ ދައުރަށް ފަށައިފި</h3>
+            </div>
+          </div>
+          <div class="hero-side">
+            <img src="https://picsum.photos/seed/vis3/400/200" alt="ހަބަރު ތަސްވީރު" />
+            <div class="overlay">
+              <span class="cat">ވިޔަފާރި</span>
+              <h3>ރާއްޖޭގެ ޓޫރިޒަމް ދާއިރާ ރެކޯޑު ތަދ ހިތްވަރެއްގައި ކުރިއަށް</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEWS SECTION -->
+        <section class="news-section" id="news">
+          <div class="section-title">ފަހުގެ ހަބަރު</div>
+          <div class="news-grid">
+
+            <article class="news-card">
+              <img src="https://picsum.photos/seed/n1/400/250" alt="" />
+              <div class="card-body">
+                <div class="card-cat">ހަބަރު</div>
+                <div class="card-title">ހިޔާ ފްލެޓްތަކުގެ ފެންވަރު ރަނގަޅު ކުރަން ހާއްސަ ކޮމިޓީއެއް ހިންގައިފި</div>
+                <div class="card-time">1 ގަޑި ކުރިން</div>
+              </div>
+            </article>
+
+            <article class="news-card">
+              <img src="https://picsum.photos/seed/n2/400/250" alt="" />
+              <div class="card-body">
+                <div class="card-cat">ހަބަރު</div>
+                <div class="card-title">ހދ. ކުޅުދުއްފުށި ރީޖަނަލް ހޮސްޕިޓަލަށް ބޮޑު ތަރައްޤީ</div>
+                <div class="card-time">2 ގަޑި ކުރިން</div>
+              </div>
+            </article>
+
+            <article class="news-card">
+              <img src="https://picsum.photos/seed/n3/400/250" alt="" />
+              <div class="card-body">
+                <div class="card-cat">ހަބަރު</div>
+                <div class="card-title">ކ. ހިންމަފުށި ގިރާ ސަރަހައްދު ހިމާޔަތް ކުުރުމުގެ މަސައްކަތް ފަށައިފި</div>
+                <div class="card-time">3 ގަޑި ކުރިން</div>
+              </div>
+            </article>
+
+            <article class="news-card">
+              <img src="https://picsum.photos/seed/n4/400/250" alt="" />
+              <div class="card-body">
+                <div class="card-cat">ހަބަރު</div>
+                <div class="card-title">ސްކޫލްތަކުގައި ކިޔެވުމަށް ގިނަ ފޮތް ދިނުން ހިތްތިރި ވެދާ</div>
+                <div class="card-time">4 ގަޑި ކުރިން</div>
+              </div>
+            </article>
+
+            <article class="news-card">
+              <img src="https://picsum.photos/seed/n5/400/250" alt="" />
+              <div class="card-body">
+                <div class="card-cat">ހަބަރު</div>
+                <div class="card-title">ހައިކޯޓުގެ ހުކުމް — ލ. ގަން ބިން ހިއްކުމުގެ ދައުވާ 却ކ ކޮށްފި</div>
+                <div class="card-time">5 ގަޑި ކުރިން</div>
+              </div>
+            </article>
+
+            <article class="news-card">
+              <img src="https://picsum.photos/seed/n6/400/250" alt="" />
+              <div class="card-body">
+                <div class="card-cat">ހަބަރު</div>
+                <div class="card-title">ވ. ތިނަދޫ ކައިރީ ފިނިހިޔާ ހިސާބު ތިމާވެށި ދިރާސާ ކުރިއަށް</div>
+                <div class="card-time">6 ގަޑި ކުރިން</div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- REPORT SECTION -->
+        <section class="news-section" id="report">
+          <div class="section-title">ރިޕޯޓު</div>
+          <div class="report-list">
+
+            <article class="report-item">
+              <img src="https://picsum.photos/seed/r1/300/200" alt="" />
+              <div class="ri-body">
+                <div class="ri-cat">ރިޕޯޓު</div>
+                <div class="ri-title">ގދ. ތިނަދޫ ލަންދޫ ހިސްޓްރީ — ތިރިކޮށް ދިޔަ ވިލާ ވިލާ ހިޔަލީ ގ</div>
+                <div class="ri-time">19 މާރިޗު 2026</div>
+              </div>
+            </article>
+
+            <article class="report-item">
+              <img src="https://picsum.photos/seed/r2/300/200" alt="" />
+              <div class="ri-body">
+                <div class="ri-cat">ތަހްލީލު</div>
+                <div class="ri-title">ދިވެހި ކެއްކުން — ހަރުކޮށް ދިރިއުޅޭ ތިލަ ކާށިދޫ ދިރިއުޅުުންތެރިން</div>
+                <div class="ri-time">18 މާރިޗު 2026</div>
+              </div>
+            </article>
+
+            <article class="report-item">
+              <img src="https://picsum.photos/seed/r3/300/200" alt="" />
+              <div class="ri-body">
+                <div class="ri-cat">ޚާއްސަ ރިޕޯޓު</div>
+                <div class="ri-title">ސިނާއި ތަރައްޤީ — ރ. ދުވާފަރީ ފަށަލައިގެ ސިނާއި ޒޯން</div>
+                <div class="ri-time">17 މާރިޗު 2026</div>
+              </div>
+            </article>
+
+            <article class="report-item">
+              <img src="https://picsum.photos/seed/r4/300/200" alt="" />
+              <div class="ri-body">
+                <div class="ri-cat">ތަހްލީލު</div>
+                <div class="ri-title">ތިމާވެށި ބަދަލު — ދިވެހި ރާއްޖޭގެ 珊瑚礁 ތިބޭ ހިސާބު</div>
+                <div class="ri-time">16 މާރިޗު 2026</div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- BUSINESS SECTION -->
+        <section class="news-section" id="business">
+          <div class="section-title">ވިޔަފާރި</div>
+          <div class="business-grid">
+
+            <article class="biz-card">
+              <img src="https://picsum.photos/seed/b1/400/250" alt="" />
+              <div class="bc-body">
+                <div class="bc-cat">ވިޔަފާރި</div>
+                <div class="bc-title">ބޭންކް އޮފް މޯލްޑިވްސް — ލޯން ވަތިކުރި ޕެކޭޖް ތައާރަފު ކޮށްފި</div>
+                <div class="bc-time">19 މާރިޗު 2026</div>
+              </div>
+            </article>
+
+            <article class="biz-card">
+              <img src="https://picsum.photos/seed/b2/400/250" alt="" />
+              <div class="bc-body">
+                <div class="bc-cat">ތަރައްޤީ</div>
+                <div class="bc-title">ކ. ހުލުދުއްފާރު ރިސޯޓު — 300 ބެޑްގެ ތިމާވެށިގެ ރިސޯޓު ހުޅުުވައިފި</div>
+                <div class="bc-time">18 މާރިޗު 2026</div>
+              </div>
+            </article>
+
+            <article class="biz-card">
+              <img src="https://picsum.photos/seed/b3/400/250" alt="" />
+              <div class="bc-body">
+                <div class="bc-cat">ބޭންކިން</div>
+                <div class="bc-title">ދިވެހި ފިތުރު ދަނޑުުވެރިން — ތިންވަނަ ތިން ގައިދު ލިބިފި</div>
+                <div class="bc-time">17 މާރިޗު 2026</div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </main>
+
+      <!-- RIGHT SIDEBAR — HOT NEWS -->
+      <aside class="sidebar" aria-label="މަގްބޫލު">
+
+        <!-- HOT NEWS WIDGET -->
+        <div class="hot-news-box">
+          <div class="hot-news-header">
+            <span class="dot"></span> މަގްބޫލު
+          </div>
+          <ul class="hot-news-list">
+
+            <li>
+              <a href="#" class="hot-news-item">
+                <img src="https://picsum.photos/seed/h1/150/100" alt="" />
+                <div class="hn-body">
+                  <div class="hn-title">ރައީސް ހދ. ނޮޅިވަރަންފަރަށް ވަޑައިގެންފި</div>
+                  <div class="hn-time">30 ދަގިތަ ކުރިން</div>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="hot-news-item">
+                <img src="https://picsum.photos/seed/h2/150/100" alt="" />
+                <div class="hn-body">
+                  <div class="hn-title">ޤައުމީ ސަލާމަތީ ކައުންސިލް ޖަލްސާ ސިޔާސީ</div>
+                  <div class="hn-time">45 ދަގިތަ ކުރިން</div>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="hot-news-item">
+                <img src="https://picsum.photos/seed/h3/150/100" alt="" />
+                <div class="hn-body">
+                  <div class="hn-title">ތ. ކިނބިދޫ ސިއްހީ މަރުކަޒަށް ދެ ނާސް ލިބިއްޖެ</div>
+                  <div class="hn-time">1 ގ ކ</div>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="hot-news-item">
+                <img src="https://picsum.photos/seed/h4/150/100" alt="" />
+                <div class="hn-body">
+                  <div class="hn-title">ގދ. ތިނަދޫ ތޮށިގަނޑު ހިންގާ ޤައިދު ހައްޔަރުކޮށްފި</div>
+                  <div class="hn-time">2 ގ ކ</div>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="hot-news-item">
+                <img src="https://picsum.photos/seed/h5/150/100" alt="" />
+                <div class="hn-body">
+                  <div class="hn-title">ވ. ތިނަދ ހިންގަ ގެ ކ. ހ ގ ތ</div>
+                  <div class="hn-time">2 ގ 30 ދ ކ</div>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="hot-news-item">
+                <img src="https://picsum.photos/seed/h6/150/100" alt="" />
+                <div class="hn-body">
+                  <div class="hn-title">ރ. ދުވާ ހިތްތިރި ތ. ތ ހ ތ ހ</div>
+                  <div class="hn-time">3 ގ ކ</div>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a href="#" class="hot-news-item">
+                <img src="https://picsum.photos/seed/h7/150/100" alt="" />
+                <div class="hn-body">
+                  <div class="hn-title">ހ. ދ ހ ހ ހ ހ ހ ހ ހ ތ ވ</div>
+                  <div class="hn-time">4 ގ ކ</div>
+                </div>
+              </a>
+            </li>
+
+          </ul>
+        </div>
+
+        <!-- POLL WIDGET -->
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-title">ވޯޓު</div>
+          <div class="sidebar-widget-body">
+            <p style="font-size:13px;margin-bottom:12px;line-height:1.7;">ރާއްޖޭގެ ތަރައްޤީ ކޮން ދާއިރާއެއް ކުރިއަށް ހިންގުން ލާޒިމް؟</p>
+            <div class="poll-option">
+              <label><input type="radio" name="poll" /> ތިމާވެށި</label>
+              <div class="poll-bar-wrap"><div class="poll-bar" style="width:62%"></div></div>
+            </div>
+            <div class="poll-option">
+              <label><input type="radio" name="poll" /> ތައުލީމު</label>
+              <div class="poll-bar-wrap"><div class="poll-bar" style="width:45%"></div></div>
+            </div>
+            <div class="poll-option">
+              <label><input type="radio" name="poll" /> ސިއްހަތު</label>
+              <div class="poll-bar-wrap"><div class="poll-bar" style="width:38%"></div></div>
+            </div>
+            <div class="poll-option">
+              <label><input type="radio" name="poll" /> ވިޔަފާރި</label>
+              <div class="poll-bar-wrap"><div class="poll-bar" style="width:25%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="sidebar-widget">
+          <div class="sidebar-widget-title">ފަހުގެ ވިޔަފާރި</div>
+          <div class="sidebar-widget-body" style="padding:0;">
+            <ul style="list-style:none;">
+              <li style="border-bottom:1px solid #f0f0f0;"><a href="#" style="display:block;padding:10px 14px;font-size:13px;color:#111;transition:color 0.2s;" onmouseover="this.style.color='#c0392b'" onmouseout="this.style.color='#111'">ތ. ތ ގ ހ ވ ހ — 120 ބ ގ</a></li>
+              <li style="border-bottom:1px solid #f0f0f0;"><a href="#" style="display:block;padding:10px 14px;font-size:13px;color:#111;transition:color 0.2s;" onmouseover="this.style.color='#c0392b'" onmouseout="this.style.color='#111'">ރ. ހ ހ ވ ހ ހ ވ ތ ހ</a></li>
+              <li><a href="#" style="display:block;padding:10px 14px;font-size:13px;color:#111;transition:color 0.2s;" onmouseover="this.style.color='#c0392b'" onmouseout="this.style.color='#111'">ހ. ތ ތ ތ ތ ވ ތ ހ</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sidebar-widget" aria-label="އިޝްތިހާރު">
+          <div class="sidebar-widget-title">އިޝްތިހާރު</div>
+          <div class="sidebar-widget-body">
+            <a href="#" class="ad-slot">
+              <span class="ad-tag">AD</span>
+              <div class="ad-title">ތިޔަ ވިޔަފާރި އިޝްތިހާރު މިތާނގައި</div>
+              <div class="ad-text">ގުޅާލާ: +960 300-0000</div>
+            </a>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">ވިޝަން</div>
+          <p class="footer-about">ވިޝަން އޮންލައިން އަކީ ދިވެހި ރާއްޖޭގެ ހަބަރާ، ރިޕޯޓް، ތަހްލީލާ، ވިޔަފާރި ހަބަރާ، ކުޅިވަރާ، ތިމާވެށި ހަބަރު ގެނެސްދިނުމުގެ ތިލަ ރާއްޖެ ދިވެހި ނިއުސް ޕޯޓަލް.</p>
+        </div>
+        <div class="footer-col">
+          <h4>ގުޅިފައި</h4>
+          <ul>
+            <li><a href="news.html">ހަބަރު</a></li>
+            <li><a href="report.html">ރިޕޯޓު</a></li>
+            <li><a href="business.html">ވިޔަފާރި</a></li>
+            <li><a href="sports.html">ކުޅިވަރު</a></li>
+            <li><a href="entertainment.html">މުނިފޫހިފިލުވުން</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ވިޝަން</h4>
+          <ul>
+            <li><a href="#">ދެ ވި</a></li>
+            <li><a href="#">ގ ކ</a></li>
+            <li><a href="#">ތ ތ</a></li>
+            <li><a href="#">ވ ގ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ގުޅުން</h4>
+          <ul>
+            <li><a href="#">info@visiononline.mv</a></li>
+            <li><a href="#">+960 300-0000</a></li>
+            <li><a href="#">ފ. ދ ހ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 ވިޝަން އޮންލައިން. ހުރިހާ ހައްޤެއް ރިޒާވްކޮށްފި.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger menu toggle
+    const btn = document.getElementById('hamburgerBtn');
+    const links = document.getElementById('navLinks');
+    btn.addEventListener('click', function () {
+      const isOpen = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close menu when a link is clicked (mobile)
+    links.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        links.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links li a');
+    window.addEventListener('scroll', function () {
+      let current = '';
+      sections.forEach(function (sec) {
+        if (window.scrollY >= sec.offsetTop - 120) {
+          current = sec.id;
+        }
+      });
+      navLinks.forEach(function (a) {
+        a.classList.remove('active');
+        if (a.getAttribute('href') === '#' + current) {
+          a.classList.add('active');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
